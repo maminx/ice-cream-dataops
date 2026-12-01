@@ -16,12 +16,10 @@ workflowDefinition:
 
     # Task 2: Contextualize Time Series with Assets
     - externalId: contextualize_ts_assets_task
-      type: function
+      type: transformation
       parameters:
-        function:
+        transformation:
           externalId: contextualize_ts_assets
-        data:
-          hours: 1
       retries: 3
       timeout: 3600
       onFailure: abortWorkflow
@@ -34,8 +32,8 @@ workflowDefinition:
       parameters:
         function:
           externalId: icapi_datapoints_extractor
-        data:
-          hours: 1
+          data:
+            hours: 1
       retries: 3
       timeout: 3600
       onFailure: abortWorkflow
@@ -44,10 +42,12 @@ workflowDefinition:
 
     # Task 4: Calculate OEE Time Series
     - externalId: oee_timeseries_task
-      type: transformation
+      type: function
       parameters:
-        transformation:
+        function:
           externalId: oee_timeseries
+          data:
+            hours: 1
       retries: 3
       timeout: 3600
       onFailure: abortWorkflow
